@@ -1,0 +1,547 @@
+<xml xmlns="https://developers.google.com/blockly/xml"><variables><variable id="}P^{KJm:72[xl]eO8n6M">mySprite</variable><variable id="Wew0;|C)kQBFSLegzDdM">mySprite2</variable><variable id="Xd2+q%d^YwAoF#Yibw-K">spike</variable><variable id="S/o}}k.^8Zon_{`j^/=e">otherSprite</variable><variable id="XO!+@)`RsMSI|]vFFnk,">myEnemy</variable><variable id=")vwJH:9}=T,%-HtmQozn">Spike2</variable><variable id="{#Y]3tNbkv7F|ZlyZK=v">spike3</variable><variable id=".BjbXWLn3~s|i(Q6VY1t">spike4</variable><variable id="%_fSSYPp]{]msmxUrJ1s">spike5</variable><variable id="kX9S%7/3%Q.PtO2($AKC">spike6</variable><variable id="[rRC=3.s1Pvnn75Z(**=">spike7</variable><variable type="KIND_SpriteKind" id="}x647I=oG;Ue($(dZ(nu">Player</variable><variable type="KIND_SpriteKind" id="YWYg,mAcXWM[Cm#3lf?P">Projectile</variable><variable type="KIND_SpriteKind" id="_voVP[f;-Y7K`ZlZh$CG">Food</variable><variable type="KIND_SpriteKind" id="$6|)g)?G~@}SF$o$5V:Q">Enemy</variable></variables><block type="spritesoverlap" id="%{:qSG6`wI.Ciw,?U81]" x="-982" y="-261"><value name="HANDLER_DRAG_PARAM_sprite"><block type="argument_reporter_custom" id="GyxtWh9yc^*Oi@KK_xF)" deletable="false"><mutation typename="Sprite"></mutation><field name="VALUE">sprite</field></block></value><value name="kind"><shadow type="spritekind" id="kL[RJJ.Q)%]IL(w{g9Ys"><field name="MEMBER">Player</field></shadow></value><value name="HANDLER_DRAG_PARAM_otherSprite"><block type="argument_reporter_custom" id="[5FaqF7prUHa?$Pf`pkP" deletable="false"><mutation typename="Sprite"></mutation><field name="VALUE">otherSprite</field></block></value><value name="otherKind"><shadow type="spritekind" id="@,hIh6Xqxiy?qAbuz9?)"><field name="MEMBER">Enemy</field></shadow></value><statement name="HANDLER"><block type="hudChangeLifeBy" id="tuw2M^wIWv$`}sfYKyR!"><value name="value"><shadow type="math_number" id="/!2z3NK,b{7Gp/Q_1Da*"><field name="NUM">-1</field></shadow></value><next><block type="device_pause" id="~B,!D%E2Fi)*46rs#B4)"><value name="pause"><shadow type="timePicker" id="cyPiiYpiW[mM:1[Oy3LF"><field name="ms">100</field></shadow></value><next><block type="run_image_animation" id="n.KMH{(*J))+g~R{WNo5"><value name="sprite"><block type="variables_get" id="WVU^)kt(u@R#)3i4LIqf"><field name="VAR" id="}P^{KJm:72[xl]eO8n6M">mySprite</field></block></value><value name="frames"><shadow type="animation_editor" id="b`Q`JSbSl7U;R*o}4mz."><field name="frames">[img`
+. . . . . . . . . . . . . . . . 
+. . . . c c c c c c c . . . . . 
+. . . c c c c c c c c c . . . . 
+. . c b b c c c c c b b c . . . 
+. c c b b c c c c c b b c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c b b b b b b b c c c . . 
+. . c c b c c c c c b c c . . . 
+. . . c c c c c c c c c . . . . 
+. . . . c c c c c c c . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . b b b b b b b . . . . . 
+. . . b b b b b b b b b . . . . 
+. . b d d b b b b b d d b . . . 
+. b b d d b b b b b d d b b . . 
+. b b b b b b b b b b b b b . . 
+. b b b b b b b b b b b b b . . 
+. b b b b b b b b b b b b b . . 
+. b b b b b b b b b b b b b . . 
+. b b b b b b b b b b b b b . . 
+. b b b d d d d d d d b b b . . 
+. . b b d b b b b b d b b . . . 
+. . . b b b b b b b b b . . . . 
+. . . . b b b b b b b . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . c c c c c c c . . . . . 
+. . . c c c c c c c c c . . . . 
+. . c d d c c c c c d d c . . . 
+. c c d d c c c c c d d c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c d d d d d d d c c c . . 
+. . c c d c c c c c d c c . . . 
+. . . c c c c c c c c c . . . . 
+. . . . c c c c c c c . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . c c c c c c c . . . . . 
+. . . c c c c c c c c c . . . . 
+. . c b b c c c c c b b c . . . 
+. c c b b c c c c c b b c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c b b b b b b b c c c . . 
+. . c c b c c c c c b c c . . . 
+. . . c c c c c c c c c . . . . 
+. . . . c c c c c c c . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . c c c c c c c . . . . . 
+. . . c c c c c c c c c . . . . 
+. . c b b c c c c c b b c . . . 
+. c c b b c c c c c b b c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c b b b b b b b b b c c . . 
+. . c c c c c c c c c c c . . . 
+. . . c c c c c c c c c . . . . 
+. . . . c c c c c c c . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . c c c c c c c . . . . . 
+. . . c c c c c c c c c . . . . 
+. . c b b c c c c c b b c . . . 
+. c c b b c c c c c b b c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c b c c c c c b c c c . . 
+. . c c b b b b b b b c c . . . 
+. . . c c c c c c c c c . . . . 
+. . . . c c c c c c c . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`]</field><data>{"commentRefs":[],"fieldData":{"frames":null}}</data></shadow></value><value name="frameInterval"><shadow type="timePicker" id="-|BkW5R+Z=aKJ#HL77%H"><field name="ms">200</field></shadow></value><value name="loop"><shadow type="toggleOnOff" id="a/]P#r9jsGyj^L8l[h0!"><field name="on">false</field></shadow></value><next><block type="device_pause" id="!($5rv}}=ptgY)039YSb"><value name="pause"><shadow type="timePicker" id="!%V=l?vC5w.~}g?pJqcY"><field name="ms">1000</field></shadow></value><next><block type="run_image_animation" id="Y,b8Xyk;J*s;l}c/9O(m"><value name="sprite"><block type="variables_get" id="Y:T=n+7=hShYVoT%Ml9_"><field name="VAR" id="}P^{KJm:72[xl]eO8n6M">mySprite</field></block></value><value name="frames"><shadow type="animation_editor" id="W$.4*5W.^W=Y7/7g9k(/"><field name="frames">[img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . c c c c c c c . . . . 
+. . . . c c c c c c c c c . . . 
+. . . c b b c c c c c b b c . . 
+. . c c b b c c c c c b b c c . 
+. . c c c c c c c c c c c c c . 
+. . c c c c c c c c c c c c c . 
+. . c c c c c c c c c c c c c . 
+. . c c b c c c c c c c b c c . 
+. . c c b b b b b b b b b c c . 
+. . c c c c c c c c c c c c c . 
+. . . c c c c c c c c c c c . . 
+. . . . c c c c c c c c c . . . 
+. . . . . c c c c c c c . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . c c c c c c c . . . . . 
+. . . c c c c c c c c c . . . . 
+. . c c c b b c c c b b c . . . 
+. c c c c b c c c c b b c c . . 
+. c c c c b c c c c c c c c . . 
+. c c c c b c c c c c c c c . . 
+. c c c c b c c c c c c c c . . 
+. c c c c b c c c c c c c c . . 
+. c c c c b c c c c c c c c . . 
+. c c c c b c c c c b b c c . . 
+. . c c c b b c c c b b c . . . 
+. . . c c c c c c c c c . . . . 
+. . . . c c c c c c c . . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . c c c c c c c . . . . . 
+. . . c c c c c c c c c . . . . 
+. . c c c c c c c c c c c . . . 
+. c c c c c c c c c c c c c . . 
+. c c b b b b b b b b b c c . . 
+. c c b c c c c c c c b c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c b b c c c c c b b c c . . 
+. . c b b c c c c c b b c . . . 
+. . . c c c c c c c c c . . . . 
+. . . . c c c c c c c . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . . c c c c c c c . . . . 
+. . . . c c c c c c c c c . . . 
+. . . c b b c c c b b c c c . . 
+. . c c b b c c c c b c c c c . 
+. . c c c c c c c c b c c c c . 
+. . c c c c c c c c b c c c c . 
+. . c c c c c c c c b c c c c . 
+. . c c c c c c c c b c c c c . 
+. . c c c c c c c c b c c c c . 
+. . c c b b c c c c b c c c c . 
+. . . c b b c c c b b c c c . . 
+. . . . c c c c c c c c c . . . 
+. . . . . c c c c c c c . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . c c c c c c c . . . . 
+. . . . c c c c c c c c c . . . 
+. . . c b b c c c c c b b c . . 
+. . c c b b c c c c c b b c c . 
+. . c c c c c c c c c c c c c . 
+. . c c c c c c c c c c c c c . 
+. . c c c c c c c c c c c c c . 
+. . c c b c c c c c c c b c c . 
+. . c c b b b b b b b b b c c . 
+. . c c c c c c c c c c c c c . 
+. . . c c c c c c c c c c c . . 
+. . . . c c c c c c c c c . . . 
+. . . . . c c c c c c c . . . . 
+. . . . . . . . . . . . . . . . 
+`]</field><data>{"commentRefs":[],"fieldData":{"frames":null}}</data></shadow></value><value name="frameInterval"><shadow type="timePicker" id=",fTK.6Wu?8^8k=R2;~+Y"><field name="ms">100</field></shadow></value><value name="loop"><shadow type="toggleOnOff" id="mod?^noRZxwNHj?tmMw."><field name="on">true</field></shadow></value></block></next></block></next></block></next></block></next></block></statement></block><block type="gamecountdownevent" id="PqK;6P,-EPK2s=Qxq`H8" x="-630" y="-204"><statement name="HANDLER"><block type="gameOver2" id="PX]!cLC;qy#RTH5r/_aD"><value name="win"><shadow type="toggleWinLose" id="Y/CHSz(qc#fA5QD0Aje."><field name="win">true</field></shadow></value></block></statement></block><block type="forever" id="bPVj;[jnfd]OSVS;}=;D" x="-631" y="-73"><statement name="HANDLER"><block type="device_pause" id="{zW))x=tu-+MR@#L3Q:V"><value name="pause"><shadow type="timePicker" id="QhsjHFELbEhgb9+!V4Gu"><field name="ms">100</field></shadow></value><next><block type="scroller_scrollBackgroundWithCamera" id="%w@t~6tL5X+~?VL^@GQ9"><mutation xmlns="http://www.w3.org/1999/xhtml" _expanded="0" _input_init="true"></mutation><field name="mode">scroller.CameraScrollMode.OnlyHorizontal</field><value name="layer"><shadow type="scroller_backgroundLayer" id="dmxRF6%^*I-nQsZVBd^D"><field name="layer">scroller.BackgroundLayer.Layer0</field></shadow></value><next><block type="scroller_scrollBackgroundWithSpeed" id="l16{x3@a%^0Wa5.9UVVa"><mutation xmlns="http://www.w3.org/1999/xhtml" _expanded="0" _input_init="true"></mutation><value name="vx"><shadow type="math_number" id="%h1%H82TAN+Lp1Wd9}=j"><field name="NUM">-58</field></shadow></value><value name="vy"><shadow type="math_number" id="/~.1G.5+A^}X^;[I}Ev)"><field name="NUM">0</field></shadow></value><value name="layer"><shadow type="scroller_backgroundLayer" id="s^RTtlFVk=7#IE62;+TB"><field name="layer">scroller.BackgroundLayer.Layer0</field></shadow></value></block></next></block></next></block></statement></block><block type="function_definition" id="hj!PqXO5CwUeDyUk2!$S" collapsed="true" x="818" y="-139"><mutation name="extra code 2" functionid="P=NseVo;RoHxx0fwnDjz"></mutation><field name="function_name">extra code 2</field><statement name="STACK"><block type="controls_if" id="SM(pKnERR9.UqV{w|vL."><value name="IF0"><shadow type="logic_boolean" id="JE.)]7mWFxx}|-h04@NY"><field name="BOOL">TRUE</field></shadow><block type="logic_compare" id="ZoL@NFAzaIqB4+=c;HG}"><field name="OP">EQ</field><value name="A"><shadow type="math_number" id="vvuMq7GNG=s#=3gy(Ivr"><field name="NUM">0</field></shadow><block type="hudScore" id="YPfN_A*vz.~ReEh)0r}w"></block></value><value name="B"><shadow type="math_number" id="sZ;R9-+%0c.qhLZo8gJ*"><field name="NUM">75</field></shadow></value></block></value><statement name="DO0"><block type="device_pause" id="K2J:qxv-IV4go!YDU#5N"><value name="pause"><shadow type="timePicker" id=":N~z)/3f$AH$lVwABwkM"><field name="ms">100</field></shadow></value><next><block type="spritesetpos" id="^?{H{I.dIg:okZ3Es3v-"><value name="sprite"><block type="variables_get" id="jB$-U8D?54luI@(3tb6c"><field name="VAR" id="Xd2+q%d^YwAoF#Yibw-K">spike</field></block></value><value name="x"><shadow type="positionPicker" id="rs[akDBIoSy7hdu*J=pH"><field name="index">110</field></shadow><block type="device_random" id="w[X/`1b@j3QM|P0REF;8"><value name="min"><shadow type="math_number" id="L!SNA2bbOuT@p5iCUWj;"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="kZW`Zxn#NiMT@3kko93V"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="c9y1jEsoC`BTx-.tY2T$"><field name="index">112</field></shadow></value><next><block type="device_pause" id="S?bbb|xcHZ0wi-?0FH4g"><value name="pause"><shadow type="timePicker" id="elBKcKCB2`MY}:3VGXal"><field name="ms">100</field></shadow></value><next><block type="spritesetpos" id="YfR`S2v)EPGlr)=v(WwQ"><value name="sprite"><block type="variables_get" id="C7^6*`4A5CK-K_=.tKxB"><field name="VAR" id="{#Y]3tNbkv7F|ZlyZK=v">spike3</field></block></value><value name="x"><shadow type="positionPicker" id="n~9wPly^/)x~(b2k=Y/,"><field name="index">110</field></shadow><block type="device_random" id="dg5P!5vPFQzB|+Wt$rDJ"><value name="min"><shadow type="math_number" id="@;)B{2AGAzLf[5=Gh+vl"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="_XH86ZGdYutp7qJ+,cQ;"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="9j*B,JmIvf{Z(/e{lmjZ"><field name="index">112</field></shadow></value><next><block type="device_pause" id="{v,E^Z3mH0OZeUV$trA!"><value name="pause"><shadow type="timePicker" id="bVp+V2}F|d/fzhN9PCzZ"><field name="ms">100</field></shadow></value><next><block type="spritesetpos" id="@j+BL[9Fw0Hm7m7K]M?f"><value name="sprite"><block type="variables_get" id="8Ix#1.QYE*]9amZLG/KO"><field name="VAR" id=")vwJH:9}=T,%-HtmQozn">Spike2</field></block></value><value name="x"><shadow type="positionPicker" id="3=z0n4e!.-1l9B*Z6=,k"><field name="index">110</field></shadow><block type="device_random" id="4pH1,YI^_7~kw;u#A9o."><value name="min"><shadow type="math_number" id="fY4?x3]gax%Ze!ASkssY"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="kdy:42`hN^5;RkmJlbB-"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="n(blDj?L?wS~I_4jPOCx"><field name="index">112</field></shadow></value><next><block type="device_pause" id="g@;7N}#9(ifpLI3L8VLt"><value name="pause"><shadow type="timePicker" id="M(fh5X=g.j=J!Up##qP_"><field name="ms">100</field></shadow></value><next><block type="spritesetpos" id="/qElqa9gp0-;7SN7-qa6"><value name="sprite"><block type="variables_get" id="?Ub|9,5W#iB)EL`ItS``"><field name="VAR" id=".BjbXWLn3~s|i(Q6VY1t">spike4</field></block></value><value name="x"><shadow type="positionPicker" id="Dj,}wog:|:_Ru@nLbqjz"><field name="index">110</field></shadow><block type="device_random" id="|=]{dUa)1-Nb5(+UK#}q"><value name="min"><shadow type="math_number" id="(HM/9/v|fnWqGZ}gG[W?"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="(h|pRXr65:.v.7c($:M8"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="#/et[,Zm=)=,2q=#mB_#"><field name="index">112</field></shadow></value><next><block type="device_pause" id=",xi![4ymX,?-^K:j7LY|"><value name="pause"><shadow type="timePicker" id="H#L=i_vEs5_)1egFw+?l"><field name="ms">100</field></shadow></value><next><block type="spritesetpos" id="Z+~izA+uN#VlZ*$21Jj}"><value name="sprite"><block type="variables_get" id="=Ux^yqEoa4X$D.xHJlgs"><field name="VAR" id="%_fSSYPp]{]msmxUrJ1s">spike5</field></block></value><value name="x"><shadow type="positionPicker" id="S2U.m*XQgoF_#9d[To#|"><field name="index">110</field></shadow><block type="device_random" id=";?yUw[zr/8oEX{*=l%w{"><value name="min"><shadow type="math_number" id="qgnqe)AF@bw6i;JBq3ob"><field name="NUM">40</field></shadow></value><value name="limit"><shadow type="math_number" id="V4y8%Lvz]|~|_|YzG.Ft"><field name="NUM">112</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="[I:a]vEW8La*0uDz%HXQ"><field name="index">112</field></shadow></value><next><block type="device_pause" id="819;MUdJ|2TL,`-m8R2)"><value name="pause"><shadow type="timePicker" id="yLnON/Y;[.BdK_#*1uI?"><field name="ms">100</field></shadow></value><next><block type="spritesetpos" id="hf;BnP/]fFVK-xwMECdJ"><value name="sprite"><block type="variables_get" id="825N-nFTIo~aZz%%B3Ll"><field name="VAR" id="kX9S%7/3%Q.PtO2($AKC">spike6</field></block></value><value name="x"><shadow type="positionPicker" id="$wWhpboL?cc]G]s*g#Af"><field name="index">110</field></shadow><block type="device_random" id="[.t@Jz6Kb4oj%(G;u~KY"><value name="min"><shadow type="math_number" id="e7(+NyK|p(j#!uujQ_en"><field name="NUM">40</field></shadow></value><value name="limit"><shadow type="math_number" id="U9Rs{OjHr:(|,(PcAGh("><field name="NUM">112</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="#eVr+$OE^~Us8J-~aCYW"><field name="index">112</field></shadow></value><next><block type="device_pause" id="E%Y`2l`%ChljkT2.dE+4"><value name="pause"><shadow type="timePicker" id="L%r7L34we9(dNW}BHT)z"><field name="ms">100</field></shadow></value><next><block type="spritesetpos" id="1OGk5a^GDbkdw3A@0N0;"><value name="sprite"><block type="variables_get" id="Rd/zvQ(ab|%i$h^e~.CI"><field name="VAR" id="[rRC=3.s1Pvnn75Z(**=">spike7</field></block></value><value name="x"><shadow type="positionPicker" id="0|(EHm}}]BxC=RRuyG*b"><field name="index">110</field></shadow><block type="device_random" id="xS3b:N]Ic;.cW)r(o9#3"><value name="min"><shadow type="math_number" id="D$R{n)P+ZH)E]_eZut!+"><field name="NUM">40</field></shadow></value><value name="limit"><shadow type="math_number" id="mJOMR4E*-ow^Yc765zY6"><field name="NUM">112</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="3sx53|HAQEltEA+[f)bB"><field name="index">112</field></shadow></value><next><block type="hudChangeScoreBy" id="?Q@p-%j:KG4:g:5?1oBF"><value name="value"><shadow type="math_number" id="gI)FKCx7ti#A7dr^.a^F"><field name="NUM">5</field></shadow></value></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></statement></block></statement></block><block type="pxt-on-start" id="JPoc,4xl44jcB63p,GWz" x="0" y="0"><statement name="HANDLER"><block type="function_call" id="QE6lX8!lRN#_qKG?AMv)"><mutation name="sprite creation" functionid="W~/ES1hJU=2{0%!:8zQg"></mutation></block></statement></block><block type="function_definition" id="~$|w/uW$xN/G:^]C^RgF" collapsed="true" x="266" y="-6"><mutation name="sprite creation" functionid="W~/ES1hJU=2{0%!:8zQg"></mutation><field name="function_name">sprite creation</field><statement name="STACK"><block type="variables_set" id="^pki=A)yfZ*$IqIE-L/)"><field name="VAR" id="}P^{KJm:72[xl]eO8n6M">mySprite</field><value name="VALUE"><shadow type="math_number" id="*(jdp9EqpN[*qzuK-S5("><field name="NUM">0</field></shadow><block type="spritescreate" id="^qmFwVeFS[FAoVHl,439"><value name="img"><shadow type="screen_image_picker" id=":r;9,06N_5Ktvl$AFd)d"><field name="img">img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow><block type="screen_image_picker" id=",=b4]?#,1+cU~YPj$9V-"><field name="img">img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . c c c c c c c . . . . . 
+. . . c c c c c c c c c . . . . 
+. . c b b c c c c c b b c . . . 
+. c c b b c c c c c b b c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c b c c c c c c c b c c . . 
+. c c b b b b b b b b b c c . . 
+. . c c c c c c c c c c c . . . 
+. . . c c c c c c c c c . . . . 
+. . . . c c c c c c c . . . . . 
+. . . . . . . . . . . . . . . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></block></value><value name="kind"><shadow type="spritekind" id="(JI6*cJ[kzq@GIU|cUQ["><field name="MEMBER">Player</field></shadow></value></block></value><next><block type="variables_set" id="#Ex6n*-u|[4bhR+wBNL3"><field name="VAR" id=")vwJH:9}=T,%-HtmQozn">Spike2</field><value name="VALUE"><shadow type="math_number" id="fnTtO(d=)N?WYCS1@rfu"><field name="NUM">0</field></shadow><block type="spritescreate" id="}P%$ja}r$B^7:{Mv[PkZ"><value name="img"><shadow type="screen_image_picker" id="p9;o:~E]#BAYBpleLX]C"><field name="img">img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . f . . . . . . . . 
+. . . . . . f f f . . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . f f f f f f f . . . . . 
+. . . f f f f f f f f f . . . . 
+. . f f f f f f f f f f f . . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value><value name="kind"><shadow type="spritekind" id="rXkzs2(1.?EL_%M-CRDN"><field name="MEMBER">Enemy</field></shadow></value></block></value><next><block type="variables_set" id="`](F_B0LZ_Uwyic%N`Wn"><field name="VAR" id="Xd2+q%d^YwAoF#Yibw-K">spike</field><value name="VALUE"><shadow type="math_number" id="0LJk}3`boN+Qvy;~pZ4Z"><field name="NUM">0</field></shadow><block type="spritescreate" id="$NBPCTF)%o-*S{OF(7qA"><value name="img"><shadow type="screen_image_picker" id="`$}|Y7NEC*Gn@S0#:iVs"><field name="img">img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . f . . . . . . . . 
+. . . . . . f f f . . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . f f f f f f f . . . . . 
+. . . f f f f f f f f f . . . . 
+. . f f f f f f f f f f f . . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value><value name="kind"><shadow type="spritekind" id="T@=)LxHa|]XepmC=tG7B"><field name="MEMBER">Enemy</field></shadow></value></block></value><next><block type="variables_set" id="mD^pwI];;gjK8q}-#A(4"><field name="VAR" id=".BjbXWLn3~s|i(Q6VY1t">spike4</field><value name="VALUE"><shadow type="math_number" id="=~#tL#YswrH_*DYjSap?"><field name="NUM">0</field></shadow><block type="spritescreate" id="H9v}i[zhW)G^:v?lP_5,"><value name="img"><shadow type="screen_image_picker" id="w{V!nCGp)^nU~;w/oL]z"><field name="img">img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . f . . . . . . . . 
+. . . . . . f f f . . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . f f f f f f f . . . . . 
+. . . f f f f f f f f f . . . . 
+. . f f f f f f f f f f f . . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value><value name="kind"><shadow type="spritekind" id="F(eu}k?O1U3Ti?-$~db~"><field name="MEMBER">Enemy</field></shadow></value></block></value><next><block type="variables_set" id="jPYpnm%}-UI;yeRKM=MG"><field name="VAR" id="{#Y]3tNbkv7F|ZlyZK=v">spike3</field><value name="VALUE"><shadow type="math_number" id="Z_fHuUi4,h]/w;h,DFV3"><field name="NUM">0</field></shadow><block type="spritescreate" id="nnkB2UOR%V3~VYHFY_y}"><value name="img"><shadow type="screen_image_picker" id="kvVw!~g)p+ZxqEu[bB@*"><field name="img">img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . f . . . . . . . . 
+. . . . . . f f f . . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . f f f f f f f . . . . . 
+. . . f f f f f f f f f . . . . 
+. . f f f f f f f f f f f . . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value><value name="kind"><shadow type="spritekind" id="lp_23lt|0TmDg-$qN:iY"><field name="MEMBER">Enemy</field></shadow></value></block></value><next><block type="spritesetsetstayinscreen" id="NbDkophTnHZTr|JPUxv!"><value name="sprite"><block type="variables_get" id="oZ2~#rw0YKvB*T/Z}?xw"><field name="VAR" id="}P^{KJm:72[xl]eO8n6M">mySprite</field></block></value><value name="on"><shadow type="toggleOnOff" id="?Yw*e[LMKcI5wikqzs,R"><field name="on">true</field></shadow></value><next><block type="game_control_sprite" id="=](ehnh-FosaWlcd9;qg"><mutation xmlns="http://www.w3.org/1999/xhtml" _expanded="2" _input_init="true"></mutation><value name="sprite"><block type="variables_get" id="MRn;/n+K/!*EW2BAB;{P"><field name="VAR" id="}P^{KJm:72[xl]eO8n6M">mySprite</field></block></value><value name="vx"><shadow type="spriteSpeedPicker" id="lJvPQDvd^x9^5^C9NbO6"><field name="speed">100</field></shadow></value><value name="vy"><shadow type="spriteSpeedPicker" id="i7B!tz/Bq-=DvX.FSh-y"><field name="speed">0</field></shadow></value><next><block type="spritesetpos" id="Kbzwr($0Cz5_d*k#{v=}"><value name="sprite"><block type="variables_get" id="ZUnTt4L92`!.f-3Ei3I("><field name="VAR" id="}P^{KJm:72[xl]eO8n6M">mySprite</field></block></value><value name="x"><shadow type="positionPicker" id="^FKvhf]xcXQqlXsy$2OB"><field name="index">13</field></shadow></value><value name="y"><shadow type="positionPicker" id="qPtkhwR)J{b%T?@w_tx,"><field name="index">112</field></shadow></value><next><block type="spritesetpos" id="FG^4f6@ue+r0bn!6ok`@"><value name="sprite"><block type="variables_get" id="C*F%wJdh[jJX#/VU@GKE"><field name="VAR" id="Xd2+q%d^YwAoF#Yibw-K">spike</field></block></value><value name="x"><shadow type="positionPicker" id="fJ)DG!N7~sQnt$L@l9do"><field name="index">110</field></shadow><block type="device_random" id="=c+k5ajPr6.7*Eg0)bkZ"><value name="min"><shadow type="math_number" id="JU:5F)VAxfH8~9:|Mv/%"><field name="NUM">40</field></shadow></value><value name="limit"><shadow type="math_number" id="VcYa@%lFbXKRSySNvO%X"><field name="NUM">112</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="w|KkJGf}jcC@jq#U`hce"><field name="index">112</field></shadow></value><next><block type="spritesetpos" id="QY4H,1gQ~IR6,AeXrpM]"><value name="sprite"><block type="variables_get" id="ug1%jTMl.sksfs?^5BNe"><field name="VAR" id=".BjbXWLn3~s|i(Q6VY1t">spike4</field></block></value><value name="x"><shadow type="positionPicker" id="dTp$ZO!FQB20Og#!%3S_"><field name="index">110</field></shadow><block type="device_random" id="nFID!a/6Q72Ajw[9QZ*a"><value name="min"><shadow type="math_number" id="$U3U145x_@l}Ai#?V7}="><field name="NUM">40</field></shadow></value><value name="limit"><shadow type="math_number" id="i6M1VqE[)!L`m*3Mt6E%"><field name="NUM">112</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="_^C{82xtdI#ZwaqKQp3T"><field name="index">112</field></shadow></value><next><block type="spritesetpos" id="$k6V_EAM?cg6i:np.024"><value name="sprite"><block type="variables_get" id="WhOoO.h9=5Ui}J]O3#T}"><field name="VAR" id=")vwJH:9}=T,%-HtmQozn">Spike2</field></block></value><value name="x"><shadow type="positionPicker" id="D5?~s@_W;_YUgAHf|y_|"><field name="index">110</field></shadow><block type="device_random" id="Q6Ny/~c!xr9zu@h3u3#,"><value name="min"><shadow type="math_number" id="8WH4087b%o`b{=i9x8_B"><field name="NUM">40</field></shadow></value><value name="limit"><shadow type="math_number" id="M0#CNCsTB`VE9SmwU)G*"><field name="NUM">112</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="UA^,t3.DGziMJ7=-@/B;"><field name="index">112</field></shadow></value><next><block type="spritesetpos" id="J/[#^OwiG9yiTPu()XzI"><value name="sprite"><block type="variables_get" id="oV-QoECs9BUI(f2vPL68"><field name="VAR" id="{#Y]3tNbkv7F|ZlyZK=v">spike3</field></block></value><value name="x"><shadow type="positionPicker" id="E5@w#B7Q:P7s!-iOT^TE"><field name="index">110</field></shadow><block type="device_random" id="4h4kwLVP7/2m~b:d/a=p"><value name="min"><shadow type="math_number" id="S7DZm$(Urb(THQ2KB:?9"><field name="NUM">40</field></shadow></value><value name="limit"><shadow type="math_number" id="5MaIoDaVBW23)WFc$uuM"><field name="NUM">112</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="*d1Xn2#~(teP(k*ouVR{"><field name="index">112</field></shadow></value><next><block type="spriteFollowOtherSprite" id="Up*+6T`;+PJ#j_j,k}Az"><mutation xmlns="http://www.w3.org/1999/xhtml" _expanded="1" _input_init="true"></mutation><value name="sprite"><block type="variables_get" id="FL{/yQ,y@1~ZP^9Yr#9z"><field name="VAR" id="Xd2+q%d^YwAoF#Yibw-K">spike</field></block></value><value name="target"><block type="variables_get" id="oeLB+Ao6+H6[orDuMghv"><field name="VAR" id="}P^{KJm:72[xl]eO8n6M">mySprite</field></block></value><value name="speed"><shadow type="math_number" id="tXElSL3$Z+vjPa*os-Ii"><field name="NUM">0</field></shadow></value><next><block type="run_image_animation" id="v3XO1Xy_X}lmkMP!R,yJ"><value name="sprite"><block type="variables_get" id="G?3Mmvq-ZeHfd6##ME/W"><field name="VAR" id="}P^{KJm:72[xl]eO8n6M">mySprite</field></block></value><value name="frames"><shadow type="animation_editor" id="i]AXddqM#XY:Ml%L4]h["><field name="frames">[img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . c c c c c c c . . . . 
+. . . . c c c c c c c c c . . . 
+. . . c b b c c c c c b b c . . 
+. . c c b b c c c c c b b c c . 
+. . c c c c c c c c c c c c c . 
+. . c c c c c c c c c c c c c . 
+. . c c c c c c c c c c c c c . 
+. . c c b c c c c c c c b c c . 
+. . c c b b b b b b b b b c c . 
+. . c c c c c c c c c c c c c . 
+. . . c c c c c c c c c c c . . 
+. . . . c c c c c c c c c . . . 
+. . . . . c c c c c c c . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . c c c c c c c . . . . . 
+. . . c c c c c c c c c . . . . 
+. . c c c b b c c c b b c . . . 
+. c c c c b c c c c b b c c . . 
+. c c c c b c c c c c c c c . . 
+. c c c c b c c c c c c c c . . 
+. c c c c b c c c c c c c c . . 
+. c c c c b c c c c c c c c . . 
+. c c c c b c c c c c c c c . . 
+. c c c c b c c c c b b c c . . 
+. . c c c b b c c c b b c . . . 
+. . . c c c c c c c c c . . . . 
+. . . . c c c c c c c . . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . c c c c c c c . . . . . 
+. . . c c c c c c c c c . . . . 
+. . c c c c c c c c c c c . . . 
+. c c c c c c c c c c c c c . . 
+. c c b b b b b b b b b c c . . 
+. c c b c c c c c c c b c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c c c c c c c c c c c c . . 
+. c c b b c c c c c b b c c . . 
+. . c b b c c c c c b b c . . . 
+. . . c c c c c c c c c . . . . 
+. . . . c c c c c c c . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . . c c c c c c c . . . . 
+. . . . c c c c c c c c c . . . 
+. . . c b b c c c b b c c c . . 
+. . c c b b c c c c b c c c c . 
+. . c c c c c c c c b c c c c . 
+. . c c c c c c c c b c c c c . 
+. . c c c c c c c c b c c c c . 
+. . c c c c c c c c b c c c c . 
+. . c c c c c c c c b c c c c . 
+. . c c b b c c c c b c c c c . 
+. . . c b b c c c b b c c c . . 
+. . . . c c c c c c c c c . . . 
+. . . . . c c c c c c c . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . c c c c c c c . . . . 
+. . . . c c c c c c c c c . . . 
+. . . c b b c c c c c b b c . . 
+. . c c b b c c c c c b b c c . 
+. . c c c c c c c c c c c c c . 
+. . c c c c c c c c c c c c c . 
+. . c c c c c c c c c c c c c . 
+. . c c b c c c c c c c b c c . 
+. . c c b b b b b b b b b c c . 
+. . c c c c c c c c c c c c c . 
+. . . c c c c c c c c c c c . . 
+. . . . c c c c c c c c c . . . 
+. . . . . c c c c c c c . . . . 
+. . . . . . . . . . . . . . . . 
+`]</field><data>{"commentRefs":[],"fieldData":{"frames":null}}</data></shadow></value><value name="frameInterval"><shadow type="timePicker" id="}u}A#ot;MhQN34m+%uD!"><field name="ms">100</field></shadow></value><value name="loop"><shadow type="toggleOnOff" id="l3X;j/xpL=~J#Fm450K3"><field name="on">true</field></shadow></value><next><block type="Sprite_blockCombine_set" id="e+Lw32v/KdD7p7Vdekm2"><field name="property">Sprite.ay@set</field><value name="mySprite"><block type="variables_get" id="/Yr$|N:a?4hjVssGbyJ9"><field name="VAR" id="}P^{KJm:72[xl]eO8n6M">mySprite</field></block></value><value name="value"><shadow type="math_number" id="$_WU%Tb:[9Sf@I]U0J.y"><field name="NUM">100</field></shadow></value><next><block type="gamesetbackgroundimage" id="Zgp?[RKIaf.p|TFsxt{M"><value name="img"><shadow type="background_image_picker" id="jt5dr`sgxIYyT!MX;MzC"><field name="img">img`
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999ddddddddddddd99999999999999999999999999999
+999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999dddddddddddddddddd9999999999999999999999999999
+999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddd9999999999999999999999999999
+999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddddd999999999999999999999999999
+999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddddd99999999999999999999999999
+999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddddd99999999999999999999999999
+999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddddddd9999999999999999999999999
+999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddddddd999999999999999999999999
+999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddddddd999999999999999999999999
+999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddddddd999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddddddd999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddddddd999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddddddd999999999999999999999999
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddddddd999999999999999999999999
+99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddddd999999999999999999999999
+999999999999999999999999999999dddddddddddddd999999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddddd999999999999999999999999
+9999999999999999999999999999dddddddddddddddddd99999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddd9999999999999999999999999
+9999999999999999999999999dddddddddddddddddddddd9999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddd9999999999999999999999999
+99999999999999999999999ddddddddddddddddddddddddd9999999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddd9999999999999999999999999
+99999999999999999999ddddddddddddddddddddddddddddd999999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddd9999999999999999999999999
+9999999999999dddddddddddddddddddddddddddddddddddd999999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddd9999999999999999999999999
+9999999999ddddddddddddddddddddddddddddddddddddddd999999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddd9999999999999999999999999
+99999999ddddddddddddddddddddddddddddddddddddddddd9999999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddd999999999999999999999999
+99999999ddddddddddddddddddddddddddddddddddddddddd999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddd999999999999999999999999
+99999999ddddddddddddddddddddddddddddddddddddddddd999999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddd999999999999999999999999
+99999999ddddddddddddddddddddddddddddddddddddddddd99999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddddd99999999999999999999999
+99999999ddddddddddddddddddddddddddddddddddddddddd99999999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddddd99999999999999999999999
+99999999dddddddddddddddddddddddddddddddddddddddd9999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddddddddd9999999999999999999999
+9999999ddddddddddddddddddddddddddddddddddddddddd999999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddddddddddd999999999999999999999
+9999999ddddddddddddddddddddddddddddddddddddddddd9999999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddddddddddddd999999999999999999999
+999999dddddddddddddddddddddddddddddddddddddddddd999999999999999999999999999999999999999999999999999999ddddddddddddddddddddddddddddddddddddd999999999999999999999
+9ddddddddddddddddddddddddddddddddddddddddddddddd99999999999999999999999999999999999999999999999999999dddddddddddddddddddddddddddddddddddddddddddddd9999999999999
+ddddddddddddddddddddddddddddddddddddddddddddddd77777777777777777777777777777777777777777777777777777777777777777777777777777777777777dd77777777777d7777777777777
+ddddddddddddddddddddddddddddddddddddddddddddddd77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+ddddddddddddddddddddddddddddddddddddddddddddddd77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+ddddddddddddddddddddddddddddddddddddddddddddddd77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+ddddddddddddddddddddddddddddddddddddddddddddddd77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+ddddddddddddddddddddddddddddddddddddddddddddddd77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+dddddddddddddddddddddddddddddddddddddddddddddd777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+dddddddddddddddddddddddddddddddddddddddddddddd777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+dddddddddddddddddddddddddddddddddddddddddddddd777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+ddddddddddddddddddddddddddddddddddddddddddddd7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+ddddddddddddddddddddddddddddddddddddddddddddd7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+ddddddddddddddddddddddddddddddddddddddddddddd7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+ddddddddddddddddddddddddddddddddddddddddddddd7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+ddddddddddddddddddddddddddddddddddddddddddddd7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7ddddddddddddddddddddddddddddddddddddddddddd77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7ddddddddddddddddddddddddddddddddddddddddddd77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7ddddddddddddddddddddddddddddddddddddddddddd77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7dddddddd777777777777777ddddd7777777dddddddd77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+77dddddd777777777777777777777777777777dddddd77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value><next><block type="hudSetLife" id="Z%gIe=zgC=J#vJ{z$lOo"><value name="value"><shadow type="math_number" id="NBoPvH69XnPQoH|6@+?,"><field name="NUM">50</field></shadow></value><next><block type="device_pause" id="va)X.~WICw$#J.Cb5#k!"><value name="pause"><shadow type="timePicker" id="wiQbuYR3Y]g`b1-ivQRl"><field name="ms">2000</field></shadow></value><next><block type="spritesetpos" id="Fy0Wg+M7O!at;@T(BJLD"><value name="sprite"><block type="variables_get" id="CPUhx]$6SQmhK)IX$j8k"><field name="VAR" id="Xd2+q%d^YwAoF#Yibw-K">spike</field></block></value><value name="x"><shadow type="positionPicker" id="sSO2[@fl`bp^NTIYs{a2"><field name="index">110</field></shadow><block type="device_random" id="}n]=aWzWzk}MgP$[wZAY"><value name="min"><shadow type="math_number" id="tr^1WtORc?;dNG_C~~c("><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="c/w^dGdT99tPHifI,7.6"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="%7L!JpQ$h{)?ki;:T+R{"><field name="index">112</field></shadow></value><next><block type="spritesetpos" id="TW=nzc7RxchBuD^Q$*/m"><value name="sprite"><block type="variables_get" id="VfB2*jE.%`+4Z~lL+H=)"><field name="VAR" id=".BjbXWLn3~s|i(Q6VY1t">spike4</field></block></value><value name="x"><shadow type="positionPicker" id="BI23CuEI/rRyf{Arw.V*"><field name="index">110</field></shadow><block type="device_random" id="egpT1BdjZNYPYB]7bzZ6"><value name="min"><shadow type="math_number" id="O.!nU3pWDOPy[h%9bzi6"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="hce-EW5rq]L=)ip6g5Fq"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="ytc#D7EYOcU4;$2{zrlD"><field name="index">112</field></shadow></value><next><block type="spritesetpos" id="}7fYU~dO7,8gJ1_}X8kU"><value name="sprite"><block type="variables_get" id="c_$T}0(/mbNNSn;8=]@T"><field name="VAR" id="{#Y]3tNbkv7F|ZlyZK=v">spike3</field></block></value><value name="x"><shadow type="positionPicker" id="4Ff(ugxA9}OUP9fmye2g"><field name="index">110</field></shadow><block type="device_random" id="Z1k#i7mbmc./RHuC%K}r"><value name="min"><shadow type="math_number" id="^y/xjS_WezVG.u4,F.3+"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="%CAScJd=?/`j#TUumD6w"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="`tg7M{R(p$n9x2^|.ESV"><field name="index">112</field></shadow></value><next><block type="spritesetpos" id=")Gzak50ZAauI)UZh$)ez"><value name="sprite"><block type="variables_get" id="5U6.4CC[d|A(~|3g^bg;"><field name="VAR" id=")vwJH:9}=T,%-HtmQozn">Spike2</field></block></value><value name="x"><shadow type="positionPicker" id="Or8yfrQ:)C,2QklJ@,k1"><field name="index">110</field></shadow><block type="device_random" id="^J4FJW70`p9E[Ji]HB2c"><value name="min"><shadow type="math_number" id="a^@*;}2buZ`:^4`OSYW%"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="Vfs9]wtJ:XDhyV~#{AsS"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="z*n_@N}Ap/Yz%,CSX|l)"><field name="index">112</field></shadow></value><next><block type="device_pause" id="=^G#NgO?:GWj8gdJOawL"><value name="pause"><shadow type="timePicker" id="SMXg8pFQO=zmA$,Ula8d"><field name="ms">2000</field></shadow></value></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></statement></block><block type="function_definition" id="L-elVIw[T([HyNpN@9w:" collapsed="true" x="624" y="2"><mutation name="diffrent score" functionid="]YCN6gq?I~Klq$s@5N5B"></mutation><field name="function_name">diffrent score</field><statement name="STACK"><block type="controls_if" id=")$74G!){|Gx!ro/ldrPM"><value name="IF0"><shadow type="logic_boolean" id="D7?9Trt1e6s1q3Yv[F;n"><field name="BOOL">TRUE</field></shadow><block type="logic_compare" id="Z/3lU34oV(Ns}MP|3lO1"><field name="OP">EQ</field><value name="A"><shadow type="math_number" id=")^XX0uh8)s}M[t~Vp{}o"><field name="NUM">0</field></shadow><block type="hudScore" id="LSE@9l??E3nQ2#s;5gl!"></block></value><value name="B"><shadow type="math_number" id="#91E;oh-*u6K9k]xn}6_"><field name="NUM">0</field></shadow></value></block></value><statement name="DO0"><block type="device_pause" id="F:6Q|(.tMh;pRIyY8o#N"><value name="pause"><shadow type="timePicker" id="cMg~%O}aiX}BJl)QOy0H"><field name="ms">500</field></shadow></value><next><block type="spritesetpos" id="Jd]hmxTU/o}YzGG*e#6S"><value name="sprite"><block type="variables_get" id="-(kISQwCt#a`Na|,]u@2"><field name="VAR" id="Xd2+q%d^YwAoF#Yibw-K">spike</field></block></value><value name="x"><shadow type="positionPicker" id="_Vp4xK36[GJcxrM0Nd8H"><field name="index">110</field></shadow><block type="device_random" id="7fD?Wkx+0~FR]cF_rzbb"><value name="min"><shadow type="math_number" id="eA|#j^u;R~c-DRtdbPn0"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="6?*qR0]*xqI`-E|o-gUQ"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="JY7E5J=qU:#=GRz%mC`p"><field name="index">112</field></shadow></value><next><block type="device_pause" id="JPs{Z!w3erBdO`6psqvJ"><value name="pause"><shadow type="timePicker" id="w9Sh)Em8Wlbv_kfG,P}%"><field name="ms">500</field></shadow></value><next><block type="spritesetpos" id="SQWQwTg)#=UX=bfti%qE"><value name="sprite"><block type="variables_get" id="=z6;q}}i_g{*QKv*zEhA"><field name="VAR" id="{#Y]3tNbkv7F|ZlyZK=v">spike3</field></block></value><value name="x"><shadow type="positionPicker" id="2RaC^9Bd6T3QED)7c(hr"><field name="index">110</field></shadow><block type="device_random" id="G)t^$u2@]|4:ROCP|=ad"><value name="min"><shadow type="math_number" id="lh.qryJ5Z,6/-+Aw!Zaj"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="ABtg(hYP@U@!D@=/Y[n8"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="CJUzfFa+$bHjxz9q[d*w"><field name="index">112</field></shadow></value><next><block type="device_pause" id="/J=xvDUZ$G7$O8ti%fwq"><value name="pause"><shadow type="timePicker" id="e,45pi*{O?MO`kVq%7g`"><field name="ms">500</field></shadow></value><next><block type="spritesetpos" id="k,|0@0],eXFvQs.ao_us"><value name="sprite"><block type="variables_get" id="Gtcy0h6C}r{Zr5mG!9x`"><field name="VAR" id=")vwJH:9}=T,%-HtmQozn">Spike2</field></block></value><value name="x"><shadow type="positionPicker" id="MeD;OD!.oX7~?R%ke+mP"><field name="index">110</field></shadow><block type="device_random" id="d)sy)3z`th475%tzX.`j"><value name="min"><shadow type="math_number" id="sz7PGbw-3e+nA`*20Y$%"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="|rP_Tdfwy0mhBJCM?sg4"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="xzS$/;LYVm(?JA.R}4Y?"><field name="index">112</field></shadow></value><next><block type="device_pause" id="vWu?^z_iXP[!ETjb%l=v"><value name="pause"><shadow type="timePicker" id="~FHfW(B$i_H+Y()7_G8V"><field name="ms">500</field></shadow></value><next><block type="spritesetpos" id="1}6W){^,FX{2Y7]jpPDe"><value name="sprite"><block type="variables_get" id="bV]jZ)?[`gxepwE3t#O["><field name="VAR" id=".BjbXWLn3~s|i(Q6VY1t">spike4</field></block></value><value name="x"><shadow type="positionPicker" id=",O/h9jS56L8vj_z)J|^s"><field name="index">110</field></shadow><block type="device_random" id="3zY$$osZ;3@:^B#o@f)X"><value name="min"><shadow type="math_number" id="2(lBOUG1#x$OvODYV+^d"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="y-6Emp{/8_SFO@yjY3m-"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="^ciP(,-UulJ;yA5*)%ZU"><field name="index">112</field></shadow></value><next><block type="hudChangeScoreBy" id="]((Y585eO4CoY/FXisnl"><value name="value"><shadow type="math_number" id="T[W(Y5^1f=mFTCp8GA;R"><field name="NUM">1</field></shadow></value></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></statement></block></statement></block><block type="function_definition" id="q+ExT%o8=ox:*W)tQvm@" collapsed="true" x="985" y="10"><mutation name="world ender" functionid="iNV/c15)],/1+]5_7FAZ"></mutation><field name="function_name">world ender</field><statement name="STACK"><block type="controls_if" id="+0j4)Wdq`0~7]mmh|C6d"><value name="IF0"><shadow type="logic_boolean" id="^],r$he-To1TT+Iqd~6$"><field name="BOOL">TRUE</field></shadow><block type="logic_compare" id="Ncu9]3%BmK=Q}cHmQBA6"><field name="OP">EQ</field><value name="A"><shadow type="math_number" id="(5te[g$$?9;7pCAoD*wh"><field name="NUM">0</field></shadow><block type="hudScore" id="V9K4nD/9D!n^s):e3y92"></block></value><value name="B"><shadow type="math_number" id="v(m{NgZOwwk|Z6hiHHvr"><field name="NUM">100</field></shadow></value></block></value><statement name="DO0"><block type="variables_set" id="hrCiM618ay^/8q{yi*so"><field name="VAR" id="%_fSSYPp]{]msmxUrJ1s">spike5</field><value name="VALUE"><shadow type="math_number" id="6ESN7=DU!q|Iw5@$B~g["><field name="NUM">0</field></shadow><block type="spritescreate" id="bEVfbmZ5j=!;G*JRExER"><value name="img"><shadow type="screen_image_picker" id="8SIN}ZM!m9F|W)B2h_cU"><field name="img">img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . f . . . . . . . . 
+. . . . . . f f f . . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . f f f f f f f . . . . . 
+. . . f f f f f f f f f . . . . 
+. . f f f f f f f f f f f . . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value><value name="kind"><shadow type="spritekind" id="%M]/Na(;cZnF(9Tccdi+"><field name="MEMBER">Enemy</field></shadow></value></block></value><next><block type="variables_set" id="Px5[*RiL!K=0WtaYCc?O"><field name="VAR" id="kX9S%7/3%Q.PtO2($AKC">spike6</field><value name="VALUE"><shadow type="math_number" id="qe4|[+ypYmn:6pk^U6,B"><field name="NUM">0</field></shadow><block type="spritescreate" id="xw4Z3),v6(zF5Nz_VbAn"><value name="img"><shadow type="screen_image_picker" id="`GolqaBOgH3od#AcngXD"><field name="img">img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . f . . . . . . . . 
+. . . . . . f f f . . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . f f f f f f f . . . . . 
+. . . f f f f f f f f f . . . . 
+. . f f f f f f f f f f f . . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value><value name="kind"><shadow type="spritekind" id="qnn=8GIHwallpr2o!?Wb"><field name="MEMBER">Enemy</field></shadow></value></block></value><next><block type="variables_set" id="EK9WoxT|M2mkHZN,boLT"><field name="VAR" id="[rRC=3.s1Pvnn75Z(**=">spike7</field><value name="VALUE"><shadow type="math_number" id="2F$[d?bwJ9bAtP]CecD2"><field name="NUM">0</field></shadow><block type="spritescreate" id="GhDkmm,1Ed+lHTKmzYC="><value name="img"><shadow type="screen_image_picker" id="$~Q-,?syX)E=E-GfUk)Q"><field name="img">img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . f . . . . . . . . 
+. . . . . . f f f . . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . . f f f f f . . . . . . 
+. . . . f f f f f f f . . . . . 
+. . . f f f f f f f f f . . . . 
+. . f f f f f f f f f f f . . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+. f f f f f f f f f f f f f . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value><value name="kind"><shadow type="spritekind" id="I0Y%2,iQ1Re7}q_l}96^"><field name="MEMBER">Enemy</field></shadow></value></block></value><next><block type="spritesetpos" id="NNl!qtawHyyA2]+op8^V"><value name="sprite"><block type="variables_get" id="OiUyoDeOlBJaVdAh$DhI"><field name="VAR" id="%_fSSYPp]{]msmxUrJ1s">spike5</field></block></value><value name="x"><shadow type="positionPicker" id="7ka$:z%^7OXJ8$`A)8ZI"><field name="index">110</field></shadow><block type="device_random" id="nXf8)lf+).w=8RHA%bK_"><value name="min"><shadow type="math_number" id=":Xoo*EkdhRCzgAk]g_~c"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="%hD{xY+2Vq:*f`.)bf`D"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="FKGz0-(DK!f5X:-0wOui"><field name="index">112</field></shadow></value><next><block type="spritesetpos" id="YAEw?VToy:q1ZA7ij3|;"><value name="sprite"><block type="variables_get" id="eok@#R,GXur@KpJ(DJ(N"><field name="VAR" id="kX9S%7/3%Q.PtO2($AKC">spike6</field></block></value><value name="x"><shadow type="positionPicker" id="TI*3h^E2d$|@38Peu4ww"><field name="index">110</field></shadow><block type="device_random" id="0lTZ61cdY0~Yo1~=Da=+"><value name="min"><shadow type="math_number" id="*FW5-cBX0D9f|A7nkAUK"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="83_uSsbqu^P-o?QC_)e*"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="yHLSV:m:x!jtR*^|~Y08"><field name="index">112</field></shadow></value><next><block type="spritesetpos" id="Xz-~r{A=Qh:FHXAauGl3"><value name="sprite"><block type="variables_get" id="=k1Sym;VZ(tTGie.C92d"><field name="VAR" id="[rRC=3.s1Pvnn75Z(**=">spike7</field></block></value><value name="x"><shadow type="positionPicker" id="1M|D{Rpo?`!.zHl?-ZL|"><field name="index">110</field></shadow><block type="device_random" id=".LQ{R9y]cnzsW_GQW_V@"><value name="min"><shadow type="math_number" id="#c.x(F$b62PkX~-4ODT2"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id=".XrBN6PWbR1A:$X8=bFR"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="0b?KH}YhnU9Ds;PEa}0v"><field name="index">112</field></shadow></value></block></next></block></next></block></next></block></next></block></next></block></statement></block></statement></block><block type="function_definition" id=")Rt,#1{JRTOFw{gMUpOZ" collapsed="true" x="1346" y="10"><mutation name="extra code" functionid="Kh3?;kh/4@+/1!([YI.)"></mutation><field name="function_name">extra code</field><statement name="STACK"><block type="controls_if" id="_GC]1A~!4ptZmMsG$rI0"><value name="IF0"><shadow type="logic_boolean" id="L0~}7cIgFqE!]s}p.{[p"><field name="BOOL">TRUE</field></shadow><block type="logic_compare" id="QxD}s{/A3q1|h8ygMtzE"><field name="OP">EQ</field><value name="A"><shadow type="math_number" id="Wg/{Sgz,Xwdd6jV)1uS!"><field name="NUM">0</field></shadow><block type="hudScore" id="*U7hlGPg8A}OOGgU*amy"></block></value><value name="B"><shadow type="math_number" id="T@E$}:G@P~!){!gjWyc*"><field name="NUM">50</field></shadow></value></block></value><statement name="DO0"><block type="device_pause" id="/m?hSmRM3oIIx;gV8WPs"><value name="pause"><shadow type="timePicker" id="bOwCMq+oI5$FrBcVr$=-"><field name="ms">100</field></shadow></value><next><block type="spritesetpos" id="qzXl}H~$R#em`[x@V4Pk"><value name="sprite"><block type="variables_get" id="OA@LpqC~m5]^N)!8/zcN"><field name="VAR" id="Xd2+q%d^YwAoF#Yibw-K">spike</field></block></value><value name="x"><shadow type="positionPicker" id="SPx;h#eL!|=aIve7C,mx"><field name="index">110</field></shadow><block type="device_random" id="KM^?~S-dW69Tk)^;?2!="><value name="min"><shadow type="math_number" id="+A7G_GoTZBsokP0}@U7B"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="-Z=ach@sJ6.jm$-Yyo;)"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="IGlm+nDgm1iBM8)6*#T~"><field name="index">112</field></shadow></value><next><block type="device_pause" id="f[wbQwtYH:?`Q?{=|#o$"><value name="pause"><shadow type="timePicker" id="fccSgDnT#U;tmzj_Zc(c"><field name="ms">100</field></shadow></value><next><block type="spritesetpos" id="vLP9wLuTQ+PYj6s0Aqm2"><value name="sprite"><block type="variables_get" id="DjjXO[s7(/:a;W!T6S;#"><field name="VAR" id="{#Y]3tNbkv7F|ZlyZK=v">spike3</field></block></value><value name="x"><shadow type="positionPicker" id="Brv?Et^2,OBu*|[(q96m"><field name="index">110</field></shadow><block type="device_random" id="UJ_r5[p4sXM`suPuCFX*"><value name="min"><shadow type="math_number" id="s?)YO({bIA/uHX604fx%"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="`lvNr/JfI%$PH,zFx{uF"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="C~y4wqDfrPcO`lr`Z28m"><field name="index">112</field></shadow></value><next><block type="device_pause" id="]^h$720G|$s#+B_ZOI6A"><value name="pause"><shadow type="timePicker" id="0*r%Zb2L?hHU^P2#{??A"><field name="ms">100</field></shadow></value><next><block type="spritesetpos" id="@(HuRaErub1}@D50mpks"><value name="sprite"><block type="variables_get" id="Cj2AvEA@ZZ2}9.1@I9a$"><field name="VAR" id=")vwJH:9}=T,%-HtmQozn">Spike2</field></block></value><value name="x"><shadow type="positionPicker" id="a9EFesav_F{8)o04$d!]"><field name="index">110</field></shadow><block type="device_random" id="5Di^J@*rA`Ut6K0#fO8D"><value name="min"><shadow type="math_number" id="!RZ9$A7RC5|}-x8}T[Ll"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="{6H9}Lb0:7o;NX_1V=9["><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="vstHz[[OyC[c]I[*nOvw"><field name="index">112</field></shadow></value><next><block type="device_pause" id="RDs(sn:d@BFW]ZZlV$+@"><value name="pause"><shadow type="timePicker" id="O1#d%1GQVuAd%/rStZqx"><field name="ms">100</field></shadow></value><next><block type="spritesetpos" id="JjU?ki:mB1UgG#]MNT@4"><value name="sprite"><block type="variables_get" id="P-a7Tii!N]KxIq}9usa_"><field name="VAR" id=".BjbXWLn3~s|i(Q6VY1t">spike4</field></block></value><value name="x"><shadow type="positionPicker" id="tYyejL%7y,i`!pmAyCp8"><field name="index">110</field></shadow><block type="device_random" id="e-x=+,OYuI|19WV/4ONv"><value name="min"><shadow type="math_number" id="7Q9*{(5jB6:IGhXx^`1+"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="jHALj^+/$_z6_8*XXIm("><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="qKhU:~JSd?[o.!~9tu$q"><field name="index">112</field></shadow></value><next><block type="hudChangeScoreBy" id="zEME|q=ZbvTigzl~8;6S"><value name="value"><shadow type="math_number" id="!/+NXshG}H1H2dQwRspC"><field name="NUM">5</field></shadow></value></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></statement></block></statement></block><block type="gamelifeevent" id="}b?DX68?rCKCXitt%FH;" x="-635" y="156"><statement name="HANDLER"><block type="scroller_scrollBackgroundWithSpeed" id="DMr./AvG,[~D[cfF{e,Q"><mutation xmlns="http://www.w3.org/1999/xhtml" _expanded="1" _input_init="true"></mutation><value name="vx"><shadow type="math_number" id="Zu9sfz_GLla6;4`wPk3K"><field name="NUM">0</field></shadow></value><value name="vy"><shadow type="math_number" id="bP@|1J36.YQY$$mrgumm"><field name="NUM">0</field></shadow></value><value name="layer"><shadow type="scroller_backgroundLayer" id="ql2Ao16/0UFj4l~jUltK"><field name="layer">scroller.BackgroundLayer.Layer0</field></shadow></value><next><block type="gameOver2" id="-Rh0^oNDF;KrC6C^]E5J"><value name="win"><shadow type="toggleWinLose" id="d.Mc1HJ2g{K=BrOPLgj3"><field name="win">true</field></shadow></value></block></next></block></statement></block><block type="forever" id="p1BO5QAt:D2T{1eoNa[|" x="-3" y="163"><statement name="HANDLER"><block type="function_call" id="XlzXh6=6!85PfV^a6iOh"><mutation name="diffrent score" functionid="]YCN6gq?I~Klq$s@5N5B"></mutation></block></statement></block><block type="forever" id="2t3!6zY_MT?V_j1yHN3x" x="208" y="160"><statement name="HANDLER"><block type="function_call" id="Q!0,Wr$T+_71,`{y:Nz+"><mutation name="world ender" functionid="iNV/c15)],/1+]5_7FAZ"></mutation></block></statement></block><block type="forever" id="BN~uZyISQ,#P2BEK%05H" x="-154" y="337"><statement name="HANDLER"><block type="device_pause" id="AOyeaOkCMKMtU8I@)mi7"><value name="pause"><shadow type="timePicker" id="88|Tb@hkj)T-1]qRNW]@"><field name="ms">500</field></shadow></value><next><block type="spritesetpos" id="2h^EZW7avy}Zq_@lB;%Y"><value name="sprite"><block type="variables_get" id="n[DxrfTP-$?xI`krZKI~"><field name="VAR" id="Xd2+q%d^YwAoF#Yibw-K">spike</field></block></value><value name="x"><shadow type="positionPicker" id="to^j@Vh?M-US:3nK$NZ9"><field name="index">110</field></shadow><block type="device_random" id=":_5)kc9BXfO;T{Wh}!LK"><value name="min"><shadow type="math_number" id="gi!j2`2[Mf^RPiNL%3ym"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id=")}{?5RFK%u3fSMx%4p0p"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="8XGj8SpuLE[c,]7X$)1C"><field name="index">112</field></shadow></value><next><block type="device_pause" id="%0#:bnC~^!0BQhUJ/qJu"><value name="pause"><shadow type="timePicker" id=")@G$*Ns]Ipl~YQ/`V,b/"><field name="ms">500</field></shadow></value><next><block type="spritesetpos" id="/7JkNbnX+8,F;[~z!)}f"><value name="sprite"><block type="variables_get" id="/X1S7(RvFEJ*Iq$U}?kB"><field name="VAR" id="{#Y]3tNbkv7F|ZlyZK=v">spike3</field></block></value><value name="x"><shadow type="positionPicker" id="I5%@_?96yNF|?,zp[#qb"><field name="index">110</field></shadow><block type="device_random" id="]-/ypRfitSWZ(hiFdJ=|"><value name="min"><shadow type="math_number" id="pk_I;iPReuZ$HSXi?Knq"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="h-y:aLWaW;xLU,W;3+l4"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="P{bXH7,d[d5pFN7?(af*"><field name="index">112</field></shadow></value><next><block type="device_pause" id="Y,xWl`5R[9);_N(J:#*I"><value name="pause"><shadow type="timePicker" id="~]X9~lB^5mF#$,DV+JZ6"><field name="ms">500</field></shadow></value><next><block type="spritesetpos" id="fO3jcRHTDQyL_uXgK9CU"><value name="sprite"><block type="variables_get" id=".,:~fAd.Lg9M]z]xcNQy"><field name="VAR" id=")vwJH:9}=T,%-HtmQozn">Spike2</field></block></value><value name="x"><shadow type="positionPicker" id="po`7IJ3@Ad5feue}6J%8"><field name="index">110</field></shadow><block type="device_random" id="tIV%X`ssT9N1^LKdzN+s"><value name="min"><shadow type="math_number" id="a!41~bNusv/mx?WCGR6?"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="Lvbd@qQ`*D$Jn^%fCMet"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="TCL*9%K=izgN@b.f]4Z_"><field name="index">112</field></shadow></value><next><block type="device_pause" id="Xw3[2e6)LYB|:lYSxvEd"><value name="pause"><shadow type="timePicker" id="JxnfQt9rU-h#%%7S@}`y"><field name="ms">500</field></shadow></value><next><block type="spritesetpos" id="UG7_Un.cK!X}4yIElMvK"><value name="sprite"><block type="variables_get" id="7G?McF+b?R#WzDR4?IHP"><field name="VAR" id=".BjbXWLn3~s|i(Q6VY1t">spike4</field></block></value><value name="x"><shadow type="positionPicker" id="NFZHx7AM/(y($o;Tf?`v"><field name="index">110</field></shadow><block type="device_random" id="UA*j9DF3qz+!z9Q:hA@$"><value name="min"><shadow type="math_number" id="rTX7(aw*Oqbk7h*j.a:e"><field name="NUM">0</field></shadow></value><value name="limit"><shadow type="math_number" id="sd0;h|+0apfBhWu44Qg)"><field name="NUM">160</field></shadow></value></block></value><value name="y"><shadow type="positionPicker" id="y[GyC,mTFJIvBq)ACWJ/"><field name="index">112</field></shadow></value><next><block type="hudChangeScoreBy" id="YE0~h)0i|9wu`;LX}u;;"><value name="value"><shadow type="math_number" id="5#dFmYqL_q*A`WBZ,@=V"><field name="NUM">1</field></shadow></value></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></statement></block><block type="forever" id="!nxx`FA.*c$i5(COSFY;" x="-841" y="502"><statement name="HANDLER"><block type="controls_if" id="Z~7h6Fp4lXH/rgyzwHs|"><value name="IF0"><shadow type="logic_boolean" id="rQO(F7y)IzoLt7^ZzkyQ" disabled-reasons="pxt_automatic_disabled"><field name="BOOL">TRUE</field></shadow><block type="logic_compare" id="^)[#63GB!W]JgB#o^{a1"><field name="OP">EQ</field><value name="A"><shadow type="math_number" id="75V{R#kK0CMUK9aX)R]6" disabled-reasons="pxt_automatic_disabled"><field name="NUM">0</field></shadow><block type="hudLife" id="hO%(P!_#rY8Kru:|OX7J"></block></value><value name="B"><shadow type="math_number" id=")Q8upi/W}%Y2dS%{LJe6"><field name="NUM">1</field></shadow></value></block></value><statement name="DO0"><block type="hudChangeScoreBy" id="^b[A4u7:)R.7N)J9TW1R"><value name="value"><shadow type="math_number" id="ZHa@Od*U0W|Bj8p61q*4"><field name="NUM">100</field></shadow></value><next><block type="pxt_pause_until" id=",s::I{~+F,(4rf%QX`pc"><value name="PREDICATE"><shadow type="logic_boolean" id="MYWsBU2p_ul^nRy`0w1T"><field name="BOOL">TRUE</field></shadow><block type="logic_compare" id="]!Ip2yQP6mTE|{_[J/lI"><field name="OP">EQ</field><value name="A"><shadow type="math_number" id="M=PEDReQc:3yAMRqx4[*"><field name="NUM">0</field></shadow><block type="hudLife" id="M3D~VkL8v!Y|b@^c;bGI"></block></value><value name="B"><shadow type="math_number" id="oxjoPt_5HbLAJ,4PjopV"><field name="NUM">0</field></shadow></value></block></value></block></next></block></statement></block></statement></block></xml>
